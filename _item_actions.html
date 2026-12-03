@@ -1,0 +1,1 @@
+<div class="acts">{% for kind in ['like','save'] %}<button type="button" class="tog {{'on' if (typ,item.id,kind) in item_marks}}" data-type="{{typ}}" data-id="{{item.id}}" data-kind="{{kind}}" aria-pressed="{{'true' if (typ,item.id,kind) in item_marks else 'false'}}">{{kind|title}}</button>{% endfor %}</div>
