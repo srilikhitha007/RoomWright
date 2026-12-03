@@ -1,2 +1,13 @@
 .env
+.env.*
+!.env.example
 __pycache__/
+*.pyc
+*.db
+*.db-*
+venv/
+.venv/
+static/generated/
+ai_test/
+*_backup.py
+*_backup.html

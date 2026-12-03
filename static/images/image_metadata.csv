@@ -1,0 +1,71 @@
+image_id,name,category,image_path,image_source
+1,Warm ivory matte painted wall,walls,walls/wall_01.jpg,AI-generated
+2,Beige Venetian plaster wall texture,walls,walls/wall_02.jpg,AI-generated
+3,Sage green matte painted wall,walls,walls/wall_03.jpg,AI-generated
+4,Grey exposed concrete wall texture,walls,walls/wall_04.jpg,AI-generated
+5,White exposed brick wall,walls,walls/wall_05.jpg,AI-generated
+6,Terracotta textured plaster wall,walls,walls/wall_06.jpg,AI-generated
+7,Cream floral patterned wallpaper,walls,walls/wall_07.jpg,AI-generated
+8,Dark charcoal stone cladding wall,walls,walls/wall_08.jpg,AI-generated
+9,Natural oak vertical fluted wall panels,walls,walls/wall_09.jpg,AI-generated
+10,Pastel blue limewash wall,walls,walls/wall_10.jpg,AI-generated
+11,Natural light oak wood grain,woodwork,woodwork/wood_01.jpg,AI-generated
+12,Dark American walnut wood,woodwork,woodwork/wood_02.jpg,AI-generated
+13,Golden teak wood,woodwork,woodwork/wood_03.jpg,AI-generated
+14,Light maple wood,woodwork,woodwork/wood_04.jpg,AI-generated
+15,Rich mahogany wood,woodwork,woodwork/wood_05.jpg,AI-generated
+16,Natural bamboo wood finish,woodwork,woodwork/wood_06.jpg,AI-generated
+17,Whitewashed ash wood,woodwork,woodwork/wood_07.jpg,AI-generated
+18,Dark espresso laminate,woodwork,woodwork/wood_08.jpg,AI-generated
+19,Matte beige MDF laminate,woodwork,woodwork/wood_09.jpg,AI-generated
+20,Natural rosewood veneer,woodwork,woodwork/wood_10.jpg,AI-generated
+21,White Carrara marble tiles with grey veins,flooring,flooring/floor_01.jpg,AI-generated
+22,Beige glossy vitrified tiles,flooring,flooring/floor_02.jpg,AI-generated
+23,Grey matte porcelain tiles,flooring,flooring/floor_03.jpg,AI-generated
+24,Black granite polished tiles,flooring,flooring/floor_04.jpg,AI-generated
+25,Natural oak wooden flooring,flooring,flooring/floor_05.jpg,AI-generated
+26,Terracotta ceramic tiles,flooring,flooring/floor_06.jpg,AI-generated
+27,White and black geometric patterned tiles,flooring,flooring/floor_07.jpg,AI-generated
+28,Cream travertine stone tiles,flooring,flooring/floor_08.jpg,AI-generated
+29,Multicoloured terrazzo flooring,flooring,flooring/floor_09.jpg,AI-generated
+30,Dark walnut herringbone wooden flooring,flooring,flooring/floor_10.jpg,AI-generated
+31,Minimalist rectangular POP ceiling with recessed LED lights,ceilings,ceilings/ceiling_01.jpg,AI-generated
+32,Circular POP ceiling with central chandelier,ceilings,ceilings/ceiling_02.jpg,AI-generated
+33,Double layer gypsum ceiling with warm cove lighting,ceilings,ceilings/ceiling_03.jpg,AI-generated
+34,Geometric hexagonal false ceiling,ceilings,ceilings/ceiling_04.jpg,AI-generated
+35,Wooden slatted ceiling with integrated lighting,ceilings,ceilings/ceiling_05.jpg,AI-generated
+36,Luxury coffered ceiling with chandelier,ceilings,ceilings/ceiling_06.jpg,AI-generated
+37,Floating rectangular ceiling with concealed LED strips,ceilings,ceilings/ceiling_07.jpg,AI-generated
+38,Curved wave shaped POP ceiling,ceilings,ceilings/ceiling_08.jpg,AI-generated
+39,Minimal white ceiling with black linear track lights,ceilings,ceilings/ceiling_09.jpg,AI-generated
+40,Traditional Indian decorative POP ceiling,ceilings,ceilings/ceiling_10.jpg,AI-generated
+41,Modern luxury living room with marble flooring and walnut panels,rooms,rooms/room_01.jpg,AI-generated
+42,Scandinavian living room with white walls and light oak flooring,rooms,rooms/room_02.jpg,AI-generated
+43,Traditional Indian living room with teak furniture,rooms,rooms/room_03.jpg,AI-generated
+44,Japandi living room with beige walls and natural wood,rooms,rooms/room_04.jpg,AI-generated
+45,Industrial living room with concrete walls and dark wood,rooms,rooms/room_05.jpg,AI-generated
+46,Luxury bedroom with upholstered headboard and cove lighting,rooms,rooms/room_06.jpg,AI-generated
+47,Minimalist bedroom with ivory walls and oak furniture,rooms,rooms/room_07.jpg,AI-generated
+48,Bohemian bedroom with terracotta walls and indoor plants,rooms,rooms/room_08.jpg,AI-generated
+49,Contemporary bedroom with sage green walls and walnut wardrobes,rooms,rooms/room_09.jpg,AI-generated
+50,Traditional Indian bedroom with carved wooden furniture,rooms,rooms/room_10.jpg,AI-generated
+51,Modern modular kitchen with white cabinets and marble countertops,rooms,rooms/room_11.jpg,AI-generated
+52,Scandinavian kitchen with light oak cabinets,rooms,rooms/room_12.jpg,AI-generated
+53,Luxury kitchen with dark walnut cabinets and black granite,rooms,rooms/room_13.jpg,AI-generated
+54,Contemporary Indian modular kitchen with beige cabinets,rooms,rooms/room_14.jpg,AI-generated
+55,Luxury dining room with marble flooring and chandelier,rooms,rooms/room_15.jpg,AI-generated
+56,Rustic dining room with natural wooden furniture,rooms,rooms/room_16.jpg,AI-generated
+57,Minimalist study room with oak desk and bookshelves,rooms,rooms/room_17.jpg,AI-generated
+58,Contemporary home office with walnut furniture,rooms,rooms/room_18.jpg,AI-generated
+59,Luxury bathroom with white marble and glass shower,rooms,rooms/room_19.jpg,AI-generated
+60,Modern bathroom with beige stone tiles and wooden vanity,rooms,rooms/room_20.jpg,AI-generated
+61,Modern brass floor lamp with cream fabric shade,decor,decor/decor_01.jpg,AI-generated
+62,Beige linen curtains,decor,decor/decor_02.jpg,AI-generated
+63,Minimalist abstract framed wall art,decor,decor/decor_03.jpg,AI-generated
+64,Round mirror with golden metal frame,decor,decor/decor_04.jpg,AI-generated
+65,Indoor monstera plant in ceramic pot,decor,decor/decor_05.jpg,AI-generated
+66,Handwoven beige geometric area rug,decor,decor/decor_06.jpg,AI-generated
+67,Decorative sage green and cream cushions,decor,decor/decor_07.jpg,AI-generated
+68,Handmade terracotta ceramic vase,decor,decor/decor_08.jpg,AI-generated
+69,Minimalist wooden wall clock,decor,decor/decor_09.jpg,AI-generated
+70,Contemporary abstract ceramic sculpture,decor,decor/decor_10.jpg,AI-generated
