@@ -13,11 +13,13 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
-GOOGLE_READY = bool(os.getenv("GOOGLE_CLIENT_ID") and os.getenv("GOOGLE_CLIENT_SECRET"))
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
+GOOGLE_READY = bool(GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET)
 oauth = OAuth(app)
 if GOOGLE_READY:
-    oauth.register(name="google", client_id=os.environ["GOOGLE_CLIENT_ID"],
-        client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
+    oauth.register(name="google", client_id=GOOGLE_CLIENT_ID,
+        client_secret=GOOGLE_CLIENT_SECRET,
         server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
         client_kwargs={"scope": "openid email profile"})
 DB = os.path.join(os.path.dirname(__file__), "platform.db")
@@ -253,6 +255,24 @@ def visualiser():
                 defaults={x['category']:x['id'] for x in json.load(f).get(c['image_path'],{}).get('specs',[]) if x.get('category') in cats}
     if request.method=='POST':
         if 'uid' not in session: return redirect(url_for('login',next='/visualiser'))
+        allowed_emails = {
+            e.strip().lower()
+            for e in os.getenv("AI_ALLOWED_EMAILS", "").split(",")
+            if e.strip()
+        }
+
+        if session.get("google_email") not in allowed_emails:
+            flash("AI generation is restricted to authorized Google users.")
+            return redirect(url_for("visualiser"))
+
+        count = db().execute(
+            "SELECT COUNT(*) FROM generations WHERE user_id=?",
+            (session["uid"],)
+        ).fetchone()[0]
+
+        if count >= 5:
+            flash("You have reached your AI generation limit.")
+            return redirect(url_for("visualiser"))
         room=request.form.get('room',''); extra=request.form.get('extra','')[:1500]
         selected=[]; items=[]
         for cat in cats:
@@ -309,6 +329,7 @@ def register():
             cur = db().execute("INSERT INTO users(name,email,pw) VALUES(?,?,?)", (n, e, generate_password_hash(p))); db().commit()
         except sqlite3.IntegrityError:
             flash("That email already has an account. Log in instead."); return render_template("auth.html", mode="register")
+        session.clear()
         session.update(uid=cur.lastrowid, uname=n); return redirect(url_for("combinations"))
     return render_template("auth.html", mode="register")
 
@@ -317,6 +338,7 @@ def login():
     if request.method == "POST":
         u = db().execute("SELECT * FROM users WHERE email=?", (request.form["email"].strip().lower(),)).fetchone()
         if u and u["pw"] and check_password_hash(u["pw"], request.form["password"]):
+            session.clear()
             session.update(uid=u["id"], uname=u["name"])
             nxt = request.args.get("next", "")
             return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else url_for("combinations"))
@@ -328,7 +350,7 @@ def google_login():
     if not GOOGLE_READY:
         flash("Google sign-in is not configured. See GOOGLE_SIGNIN.md.")
         return redirect(url_for("login"))
-    return oauth.google.authorize_redirect(os.getenv("GOOGLE_REDIRECT_URI", "http://127.0.0.1:5000/auth/google/callback"))
+    return oauth.google.authorize_redirect(os.getenv("GOOGLE_REDIRECT_URI", "http://127.0.0.1:5000/auth/google/callback").strip())
 
 @app.route("/auth/google/callback")
 def google_callback():
@@ -361,7 +383,7 @@ def google_callback():
             u = d.execute("SELECT * FROM users WHERE id=?", (uid,)).fetchone()
         d.commit()
         session.clear()
-        session.update(uid=u["id"], uname=u["name"])
+        session.update(uid=u["id"], uname=u["name"], google_email=email)
         return redirect(url_for("combinations"))
     except Exception:
         db().rollback()
